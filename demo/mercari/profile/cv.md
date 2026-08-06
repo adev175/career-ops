@@ -1,66 +1,85 @@
 <!--
-MOCK CV — FICTIONAL TEST DATA. Every name, employer, date, and metric below is
-invented for the Mercari crawl demo. Do not treat any of it as a real record.
-To use the pipeline for real, copy this to cv.md in the project root and
-replace the contents with your own.
+ANONYMIZED DEMO CV — not a real person, not a real employment record.
+
+Shaped after a realistic AI/ML engineer targeting Tokyo so the Mercari crawl
+demo has something meaningful to rank against. Name, contact details, exact
+address, employer, and all client/product names are redacted or generalized.
+The technical substance is what the demo needs; none of it identifies anyone.
+
+Your real CV belongs at cv.md in the repo root, which is gitignored.
 -->
 
-# Test Candidate
+# Demo Candidate — AI/ML Engineer
 
-Backend / Platform Engineer — Tokyo, Japan
-test.candidate@example.invalid · github.com/example-invalid · linkedin.com/in/example-invalid
+📍 Greater Tokyo area, Japan · ✉️ demo.candidate@example.invalid
+
+---
 
 ## Summary
 
-Backend engineer with 7 years building high-traffic transactional services. Works
-mainly in Go and Python on Kubernetes, with a focus on payment and marketplace
-systems where correctness under concurrency matters more than throughput charts.
-Comfortable owning a service end to end: schema, API, rollout, on-call.
+AI/ML Engineer at a Japanese IT services company, building and shipping production
+LLM systems for enterprise clients in a regulated domain. Focus areas:
+retrieval-augmented generation at production quality (hybrid search, reranking,
+citation grounding, eval harnesses), speech/audio ML pipelines, and agentic
+assistants embedded in existing SaaS products. Bilingual delivery environment —
+documentation and client communication in Japanese, engineering in English.
 
-## Experience
+**Experience:** ~4 years total, ~3 years focused on AI/ML.
 
-### Senior Backend Engineer — Kaisha Marketplace K.K. (Tokyo) · 2022–present
-- Owned the order-settlement service (Go, gRPC, PostgreSQL) handling ~1.2M
-  transactions/day. Cut p99 latency from 840ms to 210ms by replacing a
-  synchronous fan-out with a Kafka-backed outbox.
-- Led the migration of 14 services from a shared monolith DB to per-service
-  schemas. Zero-downtime, phased over 8 months.
-- Built the idempotency layer now used by every write path in the payments
-  domain; duplicate-charge incidents went from 6/quarter to 0.
-- Mentored 3 mid-level engineers; ran the team's on-call handbook rewrite.
+---
 
-### Backend Engineer — Nihon Logistics Systems (Tokyo) · 2019–2022
-- Built the carrier-integration platform (Python, FastAPI, Celery) connecting
-  9 shipping partners behind one internal API.
-- Introduced contract testing across team boundaries, which took integration
-  regressions from ~2/release to near zero.
-- Ran the GCP migration for the batch tier: Cloud Composer + BigQuery replaced
-  a set of cron-driven ETL scripts.
+## Core Stack
 
-### Software Engineer — Startup (Ho Chi Minh City) · 2017–2019
-- Full-stack work on a B2B inventory product (Python/Django, PostgreSQL, Vue).
-- First engineer on the reporting pipeline; grew it from nightly CSV dumps to a
-  streaming aggregation layer serving in-app dashboards.
+| Area | Tools |
+|---|---|
+| Language / API | Python, FastAPI, Pydantic, uv, Celery |
+| LLM / RAG | LangChain, sentence-transformers, cross-encoder reranking, RAGAS, DeepEval, Anthropic Claude, OpenAI |
+| Vector / Data | Qdrant, LanceDB, PostgreSQL (window functions, CTEs), Redis |
+| Speech / Audio | faster-whisper, pyannote (speaker diarization), Whisper STT, glossary injection |
+| Infra / Deploy | Podman, on-prem deployment, WSL2, Tailscale, AWS Bedrock / S3 Vectors |
+| Frontend (working knowledge) | React |
 
-## Projects
+---
 
-- **outbox-go** — small library implementing the transactional outbox pattern
-  for Go services on PostgreSQL. Used in production at current employer.
-- **k8s-cost-lens** — CLI that maps Kubernetes workload requests to actual GCP
-  spend per namespace. Written to settle an internal argument about noisy
-  neighbors; ended up saving ~18% of a cluster's monthly bill.
+## Selected Work
 
-## Education
+*Client and product names are withheld; the engineering is described as delivered.*
 
-**B.Eng, Computer Science** — Hanoi University of Science and Technology · 2017
+### Agentic RAG assistant embedded in a commercial SaaS product (in production)
+- Built and shipped a RAG Q&A chatbot inside an existing enterprise SaaS product.
+- Answers grounded in product manuals with page-level source citations.
+- Extended toward agentic capabilities: booking flows, resource scheduling, image
+  viewing, and clickable answers that auto-navigate the host UI.
+- Chat surface exposes tool calls and reasoning duration transparently.
 
-## Skills
+### Production RAG pipeline & evaluation tooling
+- Hybrid retrieval (dense + sparse) with cross-encoder reranking to lift top-10 precision.
+- Chunking tuned at ~500 tokens with overlap; query expansion for recall; metadata
+  filtering for scoped search.
+- Citation grounding to suppress hallucination.
+- Eval harness of 50+ golden test cases using RAGAS / DeepEval, including a custom
+  loader for Japanese Excel exports with merged multi-row cells.
 
-**Languages:** Go, Python, SQL, TypeScript (working)
-**Infrastructure:** Kubernetes, Docker, Terraform, GCP (GKE, Pub/Sub, BigQuery), AWS (basics)
-**Data:** PostgreSQL, Redis, Kafka, BigQuery, dbt
-**Practices:** gRPC/protobuf, distributed tracing, contract testing, incident response, on-call
+### Computer-vision system for a Japanese enterprise client
+- Age prediction from imagery, multi-class classification, and treatment simulation.
+- Two-branch classification pipeline with inpainting to handle missing features.
+- Authored the AI risk register and bilingual meeting minutes (JA for client,
+  native language for the internal team).
+
+### Speech-to-structured-record assistant
+- Converts spoken professional consultations into structured records.
+- Stack: FastAPI + Celery + React + PostgreSQL + Redis; Whisper for STT, Claude for generation.
+- On-premises deployment (no cloud) via Podman image save/load, driven by data-residency
+  constraints.
+
+---
 
 ## Languages
 
-Vietnamese (native) · English (professional working) · Japanese (JLPT N3)
+- Native-level: one Asian language other than Japanese
+- **Japanese** — business level (JLPT N2, N1 track)
+- **English** — working proficiency (technical documentation and code)
+
+## Certifications (in progress)
+
+- AWS AIF-C01 → AIP-C01 · NVIDIA NCA-GENL (planned)

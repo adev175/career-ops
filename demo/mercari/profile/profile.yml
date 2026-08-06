@@ -1,61 +1,93 @@
-# MOCK PROFILE — FICTIONAL TEST DATA. Not a real person.
+# ANONYMIZED DEMO PROFILE — not a real person.
 #
-# Exists so the demo crawler has something to score against. To use it as your
-# real profile, copy to config/profile.yml and replace every value.
+# Shaped after a realistic AI/ML engineer targeting Tokyo so the Mercari crawl
+# demo has meaningful targets to rank against. Every identifying field —
+# name, contact, exact address, employer, client/product names — is redacted
+# or generalized. The technical substance (stack, role targets, keywords) is
+# what the demo actually needs, and none of it identifies anyone.
+#
+# To run the demo against your own real profile instead:
+#   node demo/mercari/crawl-mercari.mjs --profile config/profile.yml
+# config/profile.yml is gitignored and never leaves your machine.
 
-personal:
-  name: "Test Candidate"
-  email: "test.candidate@example.invalid"
-  phone: "+81-00-0000-0000"
-  location: "Tokyo, Japan"
-  timezone: "Asia/Tokyo"
-  linkedin: "https://www.linkedin.com/in/example-invalid"
-  github: "https://github.com/example-invalid"
-  website: ""
+candidate:
+  full_name: "Demo Candidate"
+  email: "demo.candidate@example.invalid"
+  phone: ""
+  location: "Greater Tokyo area, Japan"
+  linkedin: ""
+  portfolio_url: ""
+  github: ""
 
-target:
-  roles:
-    - "Backend Engineer"
-    - "Senior Backend Engineer"
-    - "Platform Engineer"
-    - "Data Platform Engineer"
+target_roles:
+  primary:
+    - "AI Engineer"
     - "Machine Learning Engineer"
-  seniority: "Senior / Staff"
-  # Demo crawler matches job titles + locations against these.
+    - "LLM Engineer"
+    - "Applied AI Engineer"
+    - "AI Solutions Engineer"
+
+  archetypes:
+    - name: "AI/ML Engineer (LLM / RAG)"
+      level: "Mid-Senior"
+      fit: "primary"
+    - name: "Applied AI / Solutions Engineer"
+      level: "Mid-Senior"
+      fit: "primary"
+    - name: "ML Platform / MLOps Engineer"
+      level: "Mid"
+      fit: "secondary"
+    - name: "Backend Engineer (Python)"
+      level: "Mid-Senior"
+      fit: "adjacent"
+
+  # Read by crawl-mercari.mjs to rank scanned titles. Keep these to terms that
+  # plausibly appear in a job TITLE — stack details belong in cv.md.
   keywords:
-    - "Go"
-    - "Golang"
-    - "Kubernetes"
-    - "microservices"
-    - "gRPC"
-    - "GCP"
-    - "data platform"
-    - "streaming"
-    - "Kafka"
+    - "LLM"
+    - "RAG"
+    - "GenAI"
+    - "Generative AI"
+    - "NLP"
+    - "Speech"
     - "Python"
+    - "MLOps"
+    - "Search"
+    - "Recommendation"
+
+narrative:
+  headline: "AI/ML Engineer shipping production LLM systems in a regulated domain"
+  exit_story: >
+    Builds RAG and agentic assistants that ship inside real SaaS products, in a
+    bilingual JA/EN delivery environment. Looking for a product company where the
+    same systems serve many users rather than one client at a time.
+  superpowers:
+    - "Production RAG end-to-end: hybrid retrieval, cross-encoder reranking, citation grounding"
+    - "Evaluation discipline — golden test suites with RAGAS/DeepEval, not vibes"
+    - "Bilingual delivery: client-facing Japanese documentation, English engineering"
+    - "On-prem deployment for domains where cloud is not an option"
+    - "Speech pipelines: Whisper STT, speaker diarization, domain glossary injection"
 
 compensation:
+  target_range: "¥8,000,000-11,000,000"
   currency: "JPY"
-  target_min: 9000000
-  target_max: 14000000
-  # Walk-away floor. Demo only reports it; it never auto-rejects.
-  floor: 8000000
+  minimum: "¥7,000,000"
+  location_flexibility: "Tokyo metro area; hybrid preferred"
 
-location_policy:
-  base: "Tokyo, Japan"
-  remote: "hybrid"          # onsite | hybrid | remote
-  relocation: false
-  visa_status: "Requires visa sponsorship (Engineer/Specialist in Humanities)"
+location:
+  country: "Japan"
+  city: "Greater Tokyo area"
+  timezone: "JST"
+  visa_status: "Already residing in Japan"
 
 language:
-  # Leave unset to use the default English modes. Set to modes/ja for
-  # Japanese-language output on Japanese-language JDs.
   modes_dir: ""
-  japanese_level: "JLPT N3 — conversational, not business-fluent"
-  english_level: "Professional working proficiency"
 
-deal_breakers:
-  - "Fully onsite 5 days/week"
-  - "No visa sponsorship"
-  - "Roles requiring business-level Japanese (N1)"
-  - "On-call without compensation"
+cv:
+  output_format: "html"
+
+cover_letter:
+  notice_period_days: 30
+  primary_domain: "applied AI in a regulated industry"
+
+auto_pdf_score_threshold: 4.0
