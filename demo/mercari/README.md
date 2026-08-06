@@ -27,6 +27,9 @@ node demo/mercari/crawl-mercari.mjs --live    # real HTTP against the ATS APIs
 node demo/mercari/crawl-mercari.mjs --json    # machine-readable stdout
 node demo/mercari/crawl-mercari.mjs --company greenhouse   # one surface only
 node demo/mercari/crawl-mercari.mjs --no-write             # skip output/
+
+# Rank against your real profile instead of the mock:
+node demo/mercari/crawl-mercari.mjs --profile config/profile.yml
 ```
 
 Offline output looks like this:
@@ -141,11 +144,31 @@ all on `.invalid` domains. They exist so the crawler has something to score
 against.
 
 Fit scoring here is intentionally shallow: it reads job *titles* only, because a
-title is all a list endpoint returns. One target-role match = `0.67`, role plus a
-keyword = `1.0`. Role matching is token-based and order-independent, so profile
-`"Machine Learning Engineer"` still matches a posting titled `"Software Engineer,
-Machine Learning"`. Real fit scoring happens downstream in `modes/oferta.md`,
-which reads the full JD.
+title is all a list endpoint returns. Real fit scoring happens downstream in
+`modes/oferta.md`, which reads the full JD.
+
+How a title scores:
+
+- Role matching is token-based and order-independent, so a profile target of
+  `"Machine Learning Engineer"` still matches a posting titled `"Software
+  Engineer, Machine Learning"`.
+- Only the **strongest** role hit counts — five overlapping synonyms of the same
+  job are one match, not five.
+- Archetype `fit` scales the hit: `primary` ×1, `secondary` ×0.6, `adjacent`
+  ×0.3. A role you flagged as adjacent therefore cannot outrank a primary one on
+  title match alone.
+- A primary role match = `0.67`; primary role plus a keyword = `1.0`.
+
+Targets are read from either schema, so both profiles work:
+
+| | Real `config/profile.yml` | Mock `demo/mercari/profile/profile.yml` |
+|---|---|---|
+| Roles | `target_roles.primary`, `target_roles.archetypes[].name` | `target.roles` |
+| Keywords | `target_roles.keywords` | `target.keywords` |
+
+`target_roles.keywords` is an extra key this demo reads; the rest of career-ops
+ignores it. Keep it to terms that plausibly appear in a job *title* — stack
+details belong in `cv.md`.
 
 To turn the mock into your own setup:
 

@@ -136,17 +136,55 @@ function roleMatches(role, title) {
  */
 const SCORE_CEILING = 3;
 
+/**
+ * Read target roles + keywords from either schema:
+ *   - config/profile.yml (the real one): target_roles.primary,
+ *     target_roles.archetypes[].name, target_roles.keywords
+ *   - demo/mercari/profile/profile.yml (the mock): target.roles, target.keywords
+ * Archetype names carry parentheticals like "AI/ML Engineer (LLM / RAG)"; the
+ * qualifier is stripped so token matching doesn't demand it appear in a title.
+ */
+// An archetype's declared `fit` scales its contribution, so a role the profile
+// calls "adjacent" cannot outrank a "primary" one on title match alone.
+const FIT_WEIGHT = { primary: 1, secondary: 0.6, adjacent: 0.3 };
+
+export function readTargets(profile) {
+  const clean = v => String(v).replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
+  const tr = profile?.target_roles;
+
+  // Highest weight wins when a role appears in more than one place — e.g. listed
+  // under primary AND as an adjacent archetype.
+  const byRole = new Map();
+  const add = (name, weight) => {
+    const key = clean(name);
+    if (!key) return;
+    byRole.set(key, Math.max(byRole.get(key) ?? 0, weight));
+  };
+
+  for (const r of tr?.primary || []) add(r, FIT_WEIGHT.primary);
+  for (const a of tr?.archetypes || []) add(a?.name, FIT_WEIGHT[a?.fit] ?? FIT_WEIGHT.secondary);
+  for (const r of profile?.target?.roles || []) add(r, FIT_WEIGHT.primary);
+
+  const keywords = [...(tr?.keywords || []), ...(profile?.target?.keywords || [])]
+    .map(k => String(k).trim().toLowerCase())
+    .filter(Boolean);
+
+  return { roles: [...byRole.keys()], roleWeights: byRole, keywords: [...new Set(keywords)] };
+}
+
 function scoreAgainstProfile(job, profile) {
-  const roles = (profile?.target?.roles || []).map(r => String(r).toLowerCase());
-  const keywords = (profile?.target?.keywords || []).map(k => String(k).toLowerCase());
+  const { roles, roleWeights, keywords } = readTargets(profile);
   const title = String(job.title || '').toLowerCase();
 
   const roleHits = roles.filter(r => roleMatches(r, title));
   const keywordHits = keywords.filter(k => title.includes(k));
 
   // Roles are worth more than keywords: matching "Backend Engineer" says more
-  // than the word "data" appearing somewhere in a title.
-  const raw = roleHits.length * 2 + keywordHits.length;
+  // than the word "search" appearing somewhere in a title. Only the strongest
+  // role hit counts — five overlapping synonyms of the same job are one match,
+  // not five.
+  const bestRole = roleHits.reduce((max, r) => Math.max(max, roleWeights.get(r) ?? 0), 0);
+  const raw = bestRole * 2 + keywordHits.length;
   return {
     score: Math.round(Math.min(1, raw / SCORE_CEILING) * 100) / 100,
     roleHits,
@@ -197,8 +235,24 @@ async function main() {
     process.exit(1);
   }
 
+  // --profile points at a real config/profile.yml; default stays the mock so
+  // the demo (and test-demo.mjs) is reproducible with no user data present.
+  const profileArg = (args.find(a => a.startsWith('--profile=')) || '').split('=')[1]
+    || (args.includes('--profile') ? args[args.indexOf('--profile') + 1] : null);
+  const profilePath = profileArg ? path.resolve(profileArg) : PROFILE_PATH;
+
   const config = yaml.load(readFileSync(PORTALS_PATH, 'utf8'));
-  const profile = yaml.load(readFileSync(PROFILE_PATH, 'utf8'));
+  const profile = yaml.load(readFileSync(profilePath, 'utf8'));
+
+  const { roles, keywords } = readTargets(profile);
+  if (roles.length === 0 && keywords.length === 0) {
+    console.error(
+      `${profilePath} defines no target roles or keywords — every job would score 0.\n` +
+      'Expected target_roles.primary / target_roles.keywords (real profile) ' +
+      'or target.roles / target.keywords (mock).'
+    );
+    process.exit(1);
+  }
 
   const passesTitle = buildTitleFilter(config.title_filter);
   const passesLocation = buildLocationFilter(config.location_filter);
@@ -217,9 +271,17 @@ async function main() {
 
   const ctx = live ? makeRecordingCtx(saveFixture) : makeFixtureCtx();
 
+  // Identity lives under `candidate` in the real schema, `personal` in the mock.
+  const who = {
+    name: profile?.candidate?.full_name || profile?.personal?.name || 'unknown',
+    location: profile?.candidate?.location || profile?.personal?.location || '',
+    mock: profilePath === PROFILE_PATH,
+  };
+
   const log = asJson ? (...a) => console.error(...a) : (...a) => console.log(...a);
   log(`\n🔍 Mercari crawl demo — ${live ? 'LIVE (real HTTP)' : 'OFFLINE (fixtures)'}`);
-  log(`   profile: ${profile?.personal?.name} · ${profile?.personal?.location}`);
+  log(`   profile: ${who.name} · ${who.location}${who.mock ? '  [MOCK]' : ''}`);
+  log(`   targets: ${roles.length} roles, ${keywords.length} keywords`);
   log(`   surfaces: ${entries.map(e => e.name).join(', ')}\n`);
 
   const raw = [];
@@ -262,7 +324,7 @@ async function main() {
   const result = {
     generated_at: new Date().toISOString(),
     mode: live ? 'live' : 'fixtures',
-    profile: { name: profile?.personal?.name, location: profile?.personal?.location, mock: true },
+    profile: who,
     counts: {
       fetched: raw.length,
       kept: kept.length,
