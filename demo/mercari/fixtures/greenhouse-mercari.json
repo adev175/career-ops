@@ -1,0 +1,121 @@
+{
+  "_fixture": {
+    "synthetic": true,
+    "source_endpoint": "https://boards-api.greenhouse.io/v1/boards/mercari/jobs",
+    "note": "SYNTHETIC DATA. Job titles, ids, and dates are invented to exercise providers/greenhouse.mjs and the title/location filters offline. This is NOT a capture of Mercari's live board and must not be read as real openings. Run `node demo/mercari/crawl-mercari.mjs --live --save-fixture` on a network that allows boards-api.greenhouse.io to replace this with a real capture.",
+    "shape": "Mirrors the documented Greenhouse Job Board API v1 response: { jobs: [{ id, internal_job_id, title, updated_at, first_published, requisition_id, location: { name }, absolute_url, metadata }], meta: { total } }"
+  },
+  "jobs": [
+    {
+      "id": 9000001,
+      "internal_job_id": 5000001,
+      "title": "Backend Engineer, Marketplace",
+      "updated_at": "2026-07-28T04:11:02-04:00",
+      "first_published": "2026-07-14T02:30:00-04:00",
+      "requisition_id": "FIXTURE-001",
+      "location": { "name": "Tokyo, Japan" },
+      "absolute_url": "https://job-boards.greenhouse.io/mercari/jobs/9000001",
+      "metadata": []
+    },
+    {
+      "id": 9000002,
+      "internal_job_id": 5000002,
+      "title": "Software Engineer, Machine Learning",
+      "updated_at": "2026-07-30T09:02:44-04:00",
+      "first_published": "2026-07-21T11:05:00-04:00",
+      "requisition_id": "FIXTURE-002",
+      "location": { "name": "Tokyo, Japan" },
+      "absolute_url": "https://job-boards.greenhouse.io/mercari/jobs/9000002",
+      "metadata": []
+    },
+    {
+      "id": 9000003,
+      "internal_job_id": 5000003,
+      "title": "Site Reliability Engineer, Platform Infra",
+      "updated_at": "2026-08-01T01:40:10-04:00",
+      "first_published": "2026-07-25T08:00:00-04:00",
+      "requisition_id": "FIXTURE-003",
+      "location": { "name": "Tokyo, Japan (Remote in Japan available)" },
+      "absolute_url": "https://job-boards.greenhouse.io/mercari/jobs/9000003",
+      "metadata": []
+    },
+    {
+      "id": 9000004,
+      "internal_job_id": 5000004,
+      "title": "Senior Software Engineer, Payments",
+      "updated_at": "2026-07-19T15:22:00-04:00",
+      "first_published": "2026-07-02T10:00:00-04:00",
+      "requisition_id": "FIXTURE-004",
+      "location": { "name": "Palo Alto, California, United States" },
+      "absolute_url": "https://job-boards.greenhouse.io/mercari/jobs/9000004",
+      "metadata": []
+    },
+    {
+      "id": 9000005,
+      "internal_job_id": 5000005,
+      "title": "Marketing Manager, Brand",
+      "updated_at": "2026-07-11T03:15:00-04:00",
+      "first_published": "2026-06-28T03:15:00-04:00",
+      "requisition_id": "FIXTURE-005",
+      "location": { "name": "Tokyo, Japan" },
+      "absolute_url": "https://job-boards.greenhouse.io/mercari/jobs/9000005",
+      "metadata": []
+    },
+    {
+      "id": 9000006,
+      "internal_job_id": 5000006,
+      "title": "Software Engineer (New Graduate 2027)",
+      "updated_at": "2026-08-02T22:00:00-04:00",
+      "first_published": "2026-08-01T22:00:00-04:00",
+      "requisition_id": "FIXTURE-006",
+      "location": { "name": "Tokyo, Japan" },
+      "absolute_url": "https://job-boards.greenhouse.io/mercari/jobs/9000006",
+      "metadata": []
+    },
+    {
+      "id": 9000007,
+      "internal_job_id": 5000007,
+      "title": "Data Platform Engineer",
+      "updated_at": "2026-08-03T06:45:00-04:00",
+      "first_published": "2026-07-29T06:45:00-04:00",
+      "requisition_id": "FIXTURE-007",
+      "location": { "name": "Tokyo, Japan" },
+      "absolute_url": "https://job-boards.greenhouse.io/mercari/jobs/9000007",
+      "metadata": []
+    },
+    {
+      "id": 9000008,
+      "internal_job_id": 5000008,
+      "title": "Engineering Manager, Search",
+      "updated_at": "2026-07-24T12:10:00-04:00",
+      "first_published": "2026-07-08T12:10:00-04:00",
+      "requisition_id": "FIXTURE-008",
+      "location": { "name": "Tokyo, Japan" },
+      "absolute_url": "https://job-boards.greenhouse.io/mercari/jobs/9000008",
+      "metadata": []
+    },
+    {
+      "id": 9000009,
+      "internal_job_id": 5000009,
+      "title": "Customer Support Specialist",
+      "updated_at": "2026-07-17T05:00:00-04:00",
+      "first_published": "2026-07-05T05:00:00-04:00",
+      "requisition_id": "FIXTURE-009",
+      "location": { "name": "Fukuoka, Japan" },
+      "absolute_url": "https://job-boards.greenhouse.io/mercari/jobs/9000009",
+      "metadata": []
+    },
+    {
+      "id": 9000010,
+      "internal_job_id": 5000010,
+      "title": "Backend Engineer, Merpay Credit Design",
+      "updated_at": "2026-08-04T00:30:00-04:00",
+      "first_published": "2026-07-31T00:30:00-04:00",
+      "requisition_id": "FIXTURE-010",
+      "location": { "name": "Tokyo, Japan" },
+      "absolute_url": "https://job-boards.greenhouse.io/mercari/jobs/9000010",
+      "metadata": []
+    }
+  ],
+  "meta": { "total": 10 }
+}

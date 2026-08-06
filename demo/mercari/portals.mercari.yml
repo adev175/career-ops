@@ -1,0 +1,76 @@
+# Mercari crawl demo — scanner config
+#
+# Scoped copy of portals.yml holding ONLY Mercari. Point the real scanner at it
+# without touching your own portals.yml:
+#
+#   CAREER_OPS_PORTALS=demo/mercari/portals.mercari.yml node scan.mjs --dry-run
+#
+# or run the self-contained demo crawler:
+#
+#   node demo/mercari/crawl-mercari.mjs              # offline, fixtures
+#   node demo/mercari/crawl-mercari.mjs --live       # real HTTP
+#
+# Mercari publishes through two ATS surfaces. The branded page
+# (careers.mercari.com) is a JS-rendered SPA with no public JSON feed, so the
+# ATS-hosted URLs are the correct `careers_url` here — this is the documented
+# "no branded machine-readable page" exception in templates/portals.example.yml.
+
+title_filter:
+  positive:
+    - "Engineer"
+    - "Software"
+    - "Backend"
+    - "Back-end"
+    - "Platform"
+    - "Data"
+    - "Machine Learning"
+    - "ML"
+    - "AI"
+    - "SRE"
+    - "Site Reliability"
+    - "Infrastructure"
+  negative:
+    - "Intern"
+    - "Internship"
+    - "New Graduate"
+    - "New Grad"
+    - "Sales"
+    - "Marketing"
+    - "Customer Support"
+    - "Legal"
+    - "Recruiter"
+
+# Mock candidate is Tokyo-based and open to remote-in-Japan. US roles are
+# blocked so the demo shows a non-trivial filter actually rejecting rows.
+location_filter:
+  always_allow:
+    - "Tokyo"
+    - "Japan"
+  allow:
+    - "Tokyo"
+    - "Japan"
+    - "Remote"
+  block:
+    - "United States"
+    - "Palo Alto"
+    - "California"
+    - "India"
+    - "Bengaluru"
+
+tracked_companies:
+  # Mercari's global/engineering board on Greenhouse.
+  # provider: greenhouse is set explicitly so routing never depends on
+  # detect() re-parsing the URL.
+  - name: Mercari (Greenhouse)
+    careers_url: https://job-boards.greenhouse.io/mercari
+    api: https://boards-api.greenhouse.io/v1/boards/mercari/jobs
+    provider: greenhouse
+    enabled: true
+
+  # Mercari's second surface. The workable provider reads the public
+  # markdown feed at /<slug>/jobs.md — the only no-auth endpoint Workable
+  # exposes.
+  - name: Mercari (Workable)
+    careers_url: https://apply.workable.com/mercari
+    provider: workable
+    enabled: true

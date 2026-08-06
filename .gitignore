@@ -67,3 +67,12 @@ package-lock.json
 
 # Planning (local scratchpad)
 plan/
+
+# Demo crawl results (regenerate with demo/mercari/crawl-mercari.mjs)
+demo/*/output/*
+!demo/*/output/.gitkeep
+
+# Demo mock profiles are fixtures, not user data. The `cv.md` rule above is
+# unanchored, so it would otherwise swallow them; the real user CV at the repo
+# root stays ignored.
+!demo/*/profile/cv.md

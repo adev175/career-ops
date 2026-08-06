@@ -1,0 +1,61 @@
+# MOCK PROFILE — FICTIONAL TEST DATA. Not a real person.
+#
+# Exists so the demo crawler has something to score against. To use it as your
+# real profile, copy to config/profile.yml and replace every value.
+
+personal:
+  name: "Test Candidate"
+  email: "test.candidate@example.invalid"
+  phone: "+81-00-0000-0000"
+  location: "Tokyo, Japan"
+  timezone: "Asia/Tokyo"
+  linkedin: "https://www.linkedin.com/in/example-invalid"
+  github: "https://github.com/example-invalid"
+  website: ""
+
+target:
+  roles:
+    - "Backend Engineer"
+    - "Senior Backend Engineer"
+    - "Platform Engineer"
+    - "Data Platform Engineer"
+    - "Machine Learning Engineer"
+  seniority: "Senior / Staff"
+  # Demo crawler matches job titles + locations against these.
+  keywords:
+    - "Go"
+    - "Golang"
+    - "Kubernetes"
+    - "microservices"
+    - "gRPC"
+    - "GCP"
+    - "data platform"
+    - "streaming"
+    - "Kafka"
+    - "Python"
+
+compensation:
+  currency: "JPY"
+  target_min: 9000000
+  target_max: 14000000
+  # Walk-away floor. Demo only reports it; it never auto-rejects.
+  floor: 8000000
+
+location_policy:
+  base: "Tokyo, Japan"
+  remote: "hybrid"          # onsite | hybrid | remote
+  relocation: false
+  visa_status: "Requires visa sponsorship (Engineer/Specialist in Humanities)"
+
+language:
+  # Leave unset to use the default English modes. Set to modes/ja for
+  # Japanese-language output on Japanese-language JDs.
+  modes_dir: ""
+  japanese_level: "JLPT N3 — conversational, not business-fluent"
+  english_level: "Professional working proficiency"
+
+deal_breakers:
+  - "Fully onsite 5 days/week"
+  - "No visa sponsorship"
+  - "Roles requiring business-level Japanese (N1)"
+  - "On-call without compensation"
